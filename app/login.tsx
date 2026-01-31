@@ -1,11 +1,11 @@
 import React from 'react';
-import { ScrollView, StyleSheet, TextInput, Pressable } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Page } from '@/components/page';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Link } from 'expo-router';
-import { Page } from '@/components/page';
 
 export default function LoginScreen() {
   return (
@@ -19,9 +19,11 @@ export default function LoginScreen() {
             <ThemedText>Password</ThemedText>
             <TextInput placeholder="••••••••" secureTextEntry style={styles.input} />
 
-            <Pressable style={styles.primaryBtn}>
-              <ThemedText style={styles.btnText}>Log in</ThemedText>
-            </Pressable>
+            <Link href="/(tabs)" asChild>
+              <Pressable style={styles.primaryBtn}>
+                <ThemedText style={styles.btnText}>Log in</ThemedText>
+              </Pressable>
+            </Link>
             <Link href="/signup" asChild>
               <Pressable>
                 <ThemedText style={{ color: '#DC2626', textAlign: 'center', marginTop: 6 }}>

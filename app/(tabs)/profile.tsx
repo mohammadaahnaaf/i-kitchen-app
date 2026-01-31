@@ -1,6 +1,6 @@
 import React from 'react';
 import { ScrollView, View, Pressable, Text } from 'react-native';
-import { Link } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { Page } from '@/components/page';
 
@@ -11,7 +11,12 @@ const orders = [
 
 export default function ProfileScreen() {
   const colorScheme = useColorScheme();
+  const router = useRouter();
   const isDark = colorScheme === 'dark';
+
+  const handleLogout = () => {
+    router.replace('/login');
+  };
 
   return (
     <Page>
@@ -73,6 +78,17 @@ export default function ProfileScreen() {
               <Text className="font-bold text-base text-primary">Track current order</Text>
             </Pressable>
           </Link>
+          <Link href="/login" asChild>
+            <Pressable className="bg-primary rounded-2xl py-4 items-center active:opacity-90">
+              <Text className="text-white font-bold text-base">Log in</Text>
+            </Pressable>
+          </Link>
+          <Pressable
+            onPress={handleLogout}
+            className="rounded-2xl py-4 items-center border border-primary active:opacity-90"
+          >
+            <Text className="font-bold text-base text-primary">Log out</Text>
+          </Pressable>
         </View>
       </ScrollView>
     </Page>

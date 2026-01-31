@@ -64,13 +64,13 @@ export default function HomeScreen() {
         <View
           style={[
             styles.hero,
-            { backgroundColor: isDark ? CARD_DARK : PRIMARY_RED },
+            { backgroundColor: PRIMARY_RED },
           ]}
         >
           <View style={styles.heroRow}>
             <View style={styles.heroTextWrap}>
               <Text style={styles.heroTitle}>
-                Hungry? We've Got You Covered!
+                Hungry? We&apos;ve Got You Covered!
               </Text>
             </View>
             <Image
@@ -80,7 +80,7 @@ export default function HomeScreen() {
               style={styles.heroImg}
             />
           </View>
-        </View>
+        </View> 
 
         {/* Category grid - icon bg and text matched to theme */}
         <View style={styles.categoryWrap}>
