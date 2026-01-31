@@ -6,6 +6,8 @@ import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { CartProvider } from '@/contexts/cart-context';
+import { DataProvider } from '@/contexts/data-context';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { ColorSchemeProvider } from '@/providers/color-scheme-provider';
 
@@ -19,6 +21,7 @@ function RootLayoutContent() {
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="kitchen/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="login" options={{ headerShown: false }} />
         <Stack.Screen name="signup" options={{ headerShown: false }} />
         <Stack.Screen name="order-track" options={{ title: 'Track order' }} />
@@ -33,7 +36,11 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <ColorSchemeProvider>
-        <RootLayoutContent />
+        <DataProvider>
+          <CartProvider>
+            <RootLayoutContent />
+          </CartProvider>
+        </DataProvider>
       </ColorSchemeProvider>
     </SafeAreaProvider>
   );
